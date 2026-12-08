@@ -14,6 +14,11 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 cd tests/e2e
-npm ci --no-audit --no-fund
+# The Playwright image CI runs this in has npm but no pnpm: run the pnpm that package.json pins.
+if command -v pnpm > /dev/null; then
+  pnpm install --frozen-lockfile
+else
+  npx --yes "$(node -p 'require("./package.json").packageManager')" install --frozen-lockfile
+fi
 npx playwright install chromium
 npx playwright test
