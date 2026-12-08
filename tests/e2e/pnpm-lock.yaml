@@ -173,7 +173,7 @@ importers:
 packages:
 
   '@playwright/test@1.64.1':
-    resolution: {integrity: sha512-IaYGml/nSOiZWROfPtuIL7neuu9qDOZ3TNvNljUIrhDMxiGTgPjzj/g9p9RxpS2tSepPDRY+UwAaEeiKtUvIAg==}
+    resolution: {integrity: sha512-IaYGml/nSOiZWROfPtuIL7neuu9qDOZ3TNvNljUIrhDMxiGTgPjzj/g9p9RxpS2tSepPDRY+UwAaEeiKtUvIAg==, tarball: https://packages.jorisjonkers.dev/npm/@playwright%2Ftest/-/test-1.64.1.tgz}
     engines: {node: '>=20'}
     hasBin: true
 
