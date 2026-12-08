@@ -1,0 +1,3 @@
+# A week's release age (renovate-config: Release Age And Vulnerability Fixes). Renovate reads it, and
+# adds a vulnerability fix to minimumReleaseAgeExclude so the fix installs at once.
+minimumReleaseAge: 10080

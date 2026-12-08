@@ -120,7 +120,7 @@ jobs:
           fi
           docker build --build-arg VERSION=ci "${args[@]}" -t tribelt:ci .
 
-  # The binary the smoke test runs, and the Playwright version tests/e2e's lockfile resolves, so the
+  # The binary the smoke test runs, and the Playwright version tests/e2e/package.json pins, so the
   # smoke test's image always carries the browsers that version expects, also after Renovate bumps it.
   e2e-build:
     name: End-to-end build
@@ -135,8 +135,8 @@ jobs:
         id: playwright
         run: |
           set -euo pipefail
-          version="$(jq -r '.packages["node_modules/@playwright/test"].version // empty' tests/e2e/package-lock.json)"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "no @playwright/test version in tests/e2e/package-lock.json" >&2; exit 1; }
+          version="$(jq -r '.devDependencies["@playwright/test"] // empty' tests/e2e/package.json)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "no exact @playwright/test version in tests/e2e/package.json" >&2; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
@@ -153,7 +153,7 @@ jobs:
           retention-days: 1
 
   # Eight tests: one job, no shards. Postgres is a service container, reached by its name; the image
-  # brings node and npm, so the job needs no mise.
+  # brings node and npm, and scripts/e2e.sh runs pnpm through npx, so the job needs no mise.
   e2e:
     name: Beacon smoke test (Playwright)
     needs: e2e-build
