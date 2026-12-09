@@ -2,7 +2,7 @@
 [tools]
 go = "1.27.4"
 node = "24.23.0"
-task = "3.54.0"
+task = "3.55.0"
 golangci-lint = "2.15.0"
 actionlint = "1.7.12"
 gitleaks = "8.30.1"
