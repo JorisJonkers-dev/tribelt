@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.3](https://github.com/JorisJonkers-dev/tribelt/compare/v0.12.2...v0.12.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update minor and patch dependencies ([#71](https://github.com/JorisJonkers-dev/tribelt/issues/71)) ([a9b5994](https://github.com/JorisJonkers-dev/tribelt/commit/a9b59943a07f7f348fceb7a30833715d9c7667aa))
+
 ## [0.12.2](https://github.com/JorisJonkers-dev/tribelt/compare/v0.12.1...v0.12.2) (2026-11-12)
 
 
