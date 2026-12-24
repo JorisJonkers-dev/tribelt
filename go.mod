@@ -11,7 +11,7 @@ require (
 	github.com/pressly/goose/v3 v3.30.2
 	github.com/testcontainers/testcontainers-go v0.45.0
 	github.com/testcontainers/testcontainers-go/modules/postgres v0.45.0
-	github.com/yuin/goldmark v1.8.7
+	github.com/yuin/goldmark v1.8.8
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/image v0.49.0
 	golang.org/x/oauth2 v0.38.0
